@@ -6,7 +6,9 @@ import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
-    MongooseModule.forRoot('mongodb://localhost:27017/ci_cd_test_db'),
+    MongooseModule.forRoot(
+      process.env.MONGO_URI || 'mongodb://localhost:27017/ci_cd_test_db',
+    ),
     UsersModule,
   ],
   controllers: [AppController],
